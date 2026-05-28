@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리가 함께 본 한국 근현대미술 16점 · 국립현대미술관 서울</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f6f1e7; --paper:#fffdf8; --ink:#2c2a26; --ink-soft:#615c52;
+    --line:#e6dfd0; --shadow:rgba(60,52,40,.10);
+    --c1:#6b8299; --c1-bg:#eef1f4;
+    --c2:#c08552; --c2-bg:#f6ede1;
+    --c3:#a65c4e; --c3-bg:#f4e8e4;
+    --c4:#7e83b8; --c4-bg:#eeecf6;
+    --serif:'Gowun Batang', serif;
+    --round:'Gowun Dodum', sans-serif;
+    --sans:'Pretendard', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--ivory);
+    line-height:1.75; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+
+  #progress{position:fixed; top:0; left:0; height:4px; width:0%;
+    background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4));
+    z-index:999; transition:width .1s linear;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 22px;}
+
+  /* ── 히어로 ── */
+  .hero{min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+    align-items:center; text-align:center; position:relative; padding:90px 22px;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(107,130,153,.16), transparent 42%),
+      radial-gradient(circle at 82% 30%, rgba(192,133,82,.15), transparent 42%),
+      radial-gradient(circle at 50% 88%, rgba(126,131,184,.16), transparent 48%),
+      var(--ivory);}
+  .hero .tag{font-family:var(--round); letter-spacing:.16em; font-size:.82rem;
+    color:var(--ink-soft); border:1px solid var(--line); padding:7px 16px; border-radius:30px;
+    background:var(--paper); margin-bottom:28px;}
+  .hero h1{font-family:var(--serif); font-weight:700; font-size:clamp(2.1rem,6vw,3.3rem);
+    line-height:1.45; letter-spacing:-.01em;}
+  .hero h1 .br{display:block;}
+  .hero .sub{margin-top:28px; font-size:clamp(.98rem,2.2vw,1.1rem); color:var(--ink-soft);
+    max-width:640px; line-height:1.95;}
+  .hero-note{margin-top:26px; max-width:600px; font-size:.82rem; color:var(--ink-soft);
+    opacity:.8; line-height:1.7;}
+  .scroll-cue{display:block; margin-top:40px; font-family:var(--round); font-size:.8rem;
+    color:var(--ink-soft); opacity:.8; animation:bob 2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  section{padding:88px 0;}
+  .eyebrow{font-family:var(--round); letter-spacing:.14em; font-size:.8rem; color:var(--c1); margin-bottom:14px;}
+  h2.title{font-family:var(--serif); font-weight:700; font-size:clamp(1.7rem,4.5vw,2.5rem);
+    line-height:1.4; margin-bottom:18px;}
+  .lead{font-size:1.05rem; color:var(--ink-soft); max-width:680px;}
+
+  /* ── 왜 중요해 ── */
+  .why{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .flow{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:46px; align-items:start;}
+  .flow-card{background:var(--ivory); border:1px solid var(--line); border-radius:18px; padding:26px 22px;
+    position:relative; overflow:hidden;}
+  .flow-card .era{font-family:var(--round); font-size:.82rem; color:var(--ink-soft); letter-spacing:.04em;}
+  .flow-card h3{font-family:var(--serif); font-size:1.22rem; margin:8px 0 12px; line-height:1.4;}
+  .flow-card p{font-size:.95rem; color:var(--ink-soft);}
+  .flow-card .num{position:absolute; right:14px; top:6px; font-family:var(--serif);
+    font-size:3.2rem; color:var(--line); font-weight:700; line-height:1;}
+  .keyline{margin:54px auto 0; max-width:760px; text-align:center; font-family:var(--serif);
+    font-size:clamp(1.15rem,3vw,1.5rem); line-height:1.6;}
+  .keyline b{color:var(--c2); font-weight:700;}
+
+  /* ── 타임라인 ── */
+  .timeline{position:relative; margin-top:50px; padding-left:26px;}
+  .timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--c1),var(--c2),var(--c3),var(--c4));}
+  .tl-item{position:relative; padding:0 0 30px 24px;}
+  .tl-item::before{content:''; position:absolute; left:-26px; top:5px; width:13px; height:13px;
+    border-radius:50%; background:var(--paper); border:3px solid var(--c1);}
+  .tl-item:nth-child(n+5)::before{border-color:var(--c3);}
+  .tl-item:nth-child(n+7)::before{border-color:var(--c4);}
+  .tl-item .yr{font-family:var(--round); font-weight:700; color:var(--ink); font-size:1rem;}
+  .tl-item .ev{color:var(--ink-soft); font-size:.96rem;}
+
+  /* ── 갤러리 ── */
+  .cat-block{margin-top:64px;}
+  .cat-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+    padding-bottom:16px; border-bottom:2px solid; margin-bottom:30px;}
+  .cat-head .cat-no{font-family:var(--serif); font-size:1.6rem; font-weight:700;}
+  .cat-head h3{font-family:var(--serif); font-size:clamp(1.4rem,3.6vw,1.95rem); font-weight:700;}
+  .cat-head .cat-sub{font-family:var(--round); font-size:.86rem; color:var(--ink-soft);}
+  .cat-desc{color:var(--ink-soft); font-size:1rem; margin:-14px 0 28px; max-width:660px;}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:22px; align-items:start;}
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    box-shadow:0 6px 20px var(--shadow); transition:transform .25s ease, box-shadow .25s ease;
+    display:flex; flex-direction:column;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 14px 34px var(--shadow);}
+  .card .art-visual{height:172px; position:relative; overflow:hidden;}
+  .card .card-body{padding:16px 20px 20px;}
+  .art-head{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .art-head .artist{font-family:var(--round); font-size:.82rem; color:var(--ink-soft); letter-spacing:.03em;}
+  .search-link{flex-shrink:0; font-family:var(--round); font-size:.72rem; text-decoration:none;
+    background:var(--ivory); border:1px solid var(--line); border-radius:14px; padding:3px 10px;
+    white-space:nowrap; transition:background .2s ease;}
+  .search-link:hover{background:var(--paper);}
+  .card .art-title{font-family:var(--serif); font-size:1.16rem; font-weight:700; line-height:1.4; margin:6px 0 2px;}
+  .card .year{font-size:.8rem; color:var(--ink-soft); margin-bottom:12px;}
+  .card .oneliner{font-size:.97rem; color:var(--ink); font-weight:500;}
+  .more-cue{margin-top:14px; font-family:var(--round); font-size:.84rem; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px; user-select:none;}
+  .more-cue .chev{transition:transform .3s ease;}
+  .card.open .more-cue .chev{transform:rotate(180deg);}
+  .detail{max-height:0; overflow:hidden; transition:max-height .45s ease;}
+  .card.open .detail{max-height:640px;}
+  .detail-inner{padding-top:16px; margin-top:16px; border-top:1px dashed var(--line);}
+  .detail-inner .story{font-size:.95rem; color:var(--ink-soft); line-height:1.85;}
+  .detail-inner .point{margin-top:14px; padding:12px 14px; border-radius:12px;
+    background:var(--ivory); font-size:.9rem; color:var(--ink);}
+  .detail-inner .point b{font-family:var(--round); font-size:.78rem; color:var(--c2);
+    display:block; margin-bottom:5px; letter-spacing:.04em;}
+
+  /* ── 작품 양식화 비주얼 ── */
+  .av-base{width:100%; height:100%;}
+  .av-whanki{background:#46586f;
+    background-image:radial-gradient(circle, #c9d4e0 1.6px, transparent 2.4px);
+    background-size:13px 13px;}
+  .av-whanki::after{content:''; position:absolute; inset:18px; border:2px solid rgba(201,212,224,.35);}
+  .av-changyeul{background:repeating-linear-gradient(90deg,#cdbfa3 0 3px,#c5b698 3px 6px);}
+  .av-changyeul .drop{position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 35% 28%, rgba(255,255,255,.95), rgba(255,255,255,.15) 40%, rgba(90,74,48,.45) 75%, rgba(60,48,30,.55));
+    box-shadow:1px 3px 4px rgba(60,48,30,.3);}
+  .av-seobo{background:#e7e1d4;
+    background-image:repeating-linear-gradient(8deg, rgba(120,110,92,.0) 0 9px, rgba(120,110,92,.22) 9px 11px);}
+  .av-ufan{background:#d9d4c8; display:flex; gap:14px; align-items:flex-start; padding:0 26px;}
+  .av-ufan i{display:block; width:13px; height:100%;
+    background:linear-gradient(#3a4555 0%, #56636f 40%, rgba(120,128,138,.25) 88%, transparent);}
+  .av-saenggwang{background:#c0392b;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 22px, rgba(20,60,120,.55) 22px 30px),
+      repeating-linear-gradient(90deg, transparent 0 30px, rgba(240,200,40,.5) 30px 38px);}
+  .av-ohyoon{background:linear-gradient(#2e2723,#43382f);}
+  .av-shin{background:linear-gradient(#7a4b3a, #9a3b32 30%, #b56a3a 55%, #5a6b7b 78%, #3a4250);}
+  .av-shin::after{content:''; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 6px, transparent 6px 13px);}
+  .av-doho{background:linear-gradient(#cfe0e6,#aac4cf);}
+  .av-kang{display:grid; grid-template-columns:repeat(8,1fr); grid-auto-rows:1fr; gap:2px; padding:6px; background:#222;}
+  .av-kang span{border-radius:2px;}
+  .av-mirror{background:linear-gradient(125deg,#aeb7bd 0%,#e9eef0 30%,#c2cace 52%,#f2f5f6 70%,#9aa3a8 100%);
+    cursor:pointer;}
+  .av-mirror .crack{position:absolute; inset:0; opacity:0; transition:opacity .08s; pointer-events:none;}
+  .av-mirror.shatter{animation:shake .5s;}
+  .av-mirror.shatter .crack{opacity:1;}
+  .av-mirror .tap-hint{position:absolute; left:0; right:0; bottom:10px; text-align:center;
+    font-family:var(--round); font-size:.78rem; color:#3a4250; text-shadow:0 1px 2px rgba(255,255,255,.6);}
+  @keyframes shake{10%,90%{transform:translate(-1px,1px);}20%,80%{transform:translate(2px,-2px);}
+    30%,50%,70%{transform:translate(-4px,2px);}40%,60%{transform:translate(4px,-1px);}}
+  .av-kimsooja{background:#e8e2d4; display:flex; align-items:center; justify-content:center;}
+  .av-seoseok,.av-eungno{background:#efe9da;}
+  .av-kwon{background:#7c5a48;}
+  .svg-fill{width:100%; height:100%; display:block;}
+
+  /* ── 경희대 벽화 노트 ── */
+  .wall-note{margin-top:24px; background:var(--c3-bg); border:1px solid #e7d2cc;
+    border-left:5px solid var(--c3); border-radius:14px; padding:22px 24px;
+    display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;}
+  .wall-note .wn-visual{flex:0 0 120px; height:96px; border-radius:10px; overflow:hidden;}
+  .wall-note .wn-text{flex:1; min-width:240px;}
+  .wall-note .wn-tag{font-family:var(--round); font-size:.78rem; color:var(--c3); letter-spacing:.04em; margin-bottom:7px;}
+  .wall-note h4{font-family:var(--serif); font-size:1.18rem; margin-bottom:9px;}
+  .wall-note p{font-size:.95rem; color:var(--ink-soft);}
+
+  /* ── 마무리 ── */
+  .outro{background:var(--paper); border-top:1px solid var(--line); text-align:center;}
+  .outro h2{font-family:var(--serif); font-size:clamp(1.6rem,4.5vw,2.3rem); line-height:1.5;}
+  .outro p{max-width:640px; margin:20px auto 0; color:var(--ink-soft); font-size:1.05rem;}
+  .outro .signoff{margin-top:40px; font-family:var(--round); color:var(--ink-soft); font-size:.9rem;}
+
+  footer{text-align:center; padding:40px 22px 60px; color:var(--ink-soft); font-size:.84rem; line-height:1.8;}
+  footer .credit{font-family:var(--round); opacity:.8; margin-bottom:8px;}
+  footer .makers{color:var(--ink); font-weight:500;}
+
+  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  @media(max-width:560px){
+    section{padding:64px 0;}
+    .card .art-visual{height:158px;}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- 히어로 -->
+<header class="hero">
+  <span class="tag">국립현대미술관 서울 · 현장체험학습 추후활동</span>
+  <h1><span class="br">우리가 함께 본</span><span class="br">한국 근현대미술 16점</span></h1>
+  <p class="sub">오늘 국현미에서 만난 작품들! 조금 어렵게 느껴졌죠…?? ㅎㅎ 도대체 뭘 그린 건지 무슨 의미인지 왜 유명한 건지 궁금했던 친구들도 있을 거예요. 오늘 본 한국 근현대미술 작품들은 한국 미술사의 큰 흐름 속에서 아주 중요한 자리를 차지합니다. 예술을 전공하는 여러분도 이 작품들이 왜 소중한지 알고 멋진 예술가로 자라나길 바랄게요.</p>
+  <p class="hero-note">이 페이지 속 그림은 실제 작품의 느낌을 살려 만든 이미지입니다. (저작권 이슈…^^) 실제 작품이 궁금한 친구들은 작품 이미지 아래의 ‘실제 작품 보러 가기’ 버튼을 눌러 보세요.</p>
+  <span class="scroll-cue">아래로 내려가며 함께 봅시다 ↓</span>
+</header>
+
+<!-- 왜 중요해 -->
+<section class="why">
+  <div class="wrap">
+    <p class="eyebrow reveal">왜 한국 근현대미술이 중요할까요</p>
+    <h2 class="title reveal">조선의 붓이 서양 물감을 만난 100년</h2>
+    <p class="lead reveal">오늘 본 작품 대부분은 지난 100여 년 사이에 그려졌습니다. 짧다면 짧은 이 시간 동안 한국 미술은 크게 달라졌어요. 그 흐름을 네 장면으로 나눠 봅시다.</p>
+
+    <div class="flow">
+      <div class="flow-card reveal">
+        <span class="num">1</span>
+        <span class="era">~ 조선 시대</span>
+        <h3>한국화의 시대</h3>
+        <p>먹과 한지로 산수화와 사군자를 그리던 시절입니다. 그림은 선비의 교양이었고 잘 그리기보다 정신과 격식을 담는 일을 중요하게 여겼어요.</p>
+      </div>
+      <div class="flow-card reveal">
+        <span class="num">2</span>
+        <span class="era">1900 ~ 1945</span>
+        <h3>서양이 들어오다</h3>
+        <p>개항과 일제강점기를 거치며 유화 물감과 원근법과 사진이 들어옵니다. 일본과 유럽으로 유학을 떠나고 ‘진짜처럼 그리는’ 새 기술이 전통과 만나게 됩니다.</p>
+      </div>
+      <div class="flow-card reveal">
+        <span class="num">3</span>
+        <span class="era">1945 ~ 1950년대</span>
+        <h3>나는 누구인가</h3>
+        <p>해방과 6·25 전쟁을 겪습니다. 폐허 속에서 화가들은 묻기 시작해요. ‘서양을 따라가야 할까? 한국적인 미술이란 무엇일까?’ 정체성에 대한 고민이 시작됩니다.</p>
+      </div>
+      <div class="flow-card reveal">
+        <span class="num">4</span>
+        <span class="era">1960년대 ~ 지금</span>
+        <h3>여러 갈래로 피어나다</h3>
+        <p>추상·단색화·민중미술·개념미술까지 여러 갈래가 한꺼번에 피어납니다. 한국 작가들이 세계 무대에 서게 되었고, 오늘 본 작품 대부분이 이 시기에 태어났어요.</p>
+      </div>
+    </div>
+
+    <p class="keyline reveal">전통이 서양을 만나<br><b>‘나는 누구인가’를 묻기 시작한 100년.</b><br>그 질문의 흔적이 오늘 본 작품들 속에 담겨 있습니다.</p>
+  </div>
+</section>
+
+<!-- 타임라인 -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">한눈에 보는 흐름</p>
+    <h2 class="title reveal">시대가 바뀌면 그림도 바뀝니다</h2>
+    <p class="lead reveal">아래 연표를 보면 왜 1970년대에는 단색화가 1980년대에는 민중미술이 나왔는지 짐작할 수 있어요. 그림은 늘 그 시대를 비춥니다.</p>
+    <div class="timeline reveal">
+      <div class="tl-item"><span class="yr">1900년대</span> <span class="ev">— 개항과 대한제국. 서양 문물이 들어오기 시작합니다.</span></div>
+      <div class="tl-item"><span class="yr">1910~40년대</span> <span class="ev">— 일제강점기. 서양화와 미술 교육이 들어오고 화가들이 유학을 떠납니다.</span></div>
+      <div class="tl-item"><span class="yr">1945 · 1950</span> <span class="ev">— 해방과 6·25 전쟁. 폐허와 정체성의 혼란을 겪습니다.</span></div>
+      <div class="tl-item"><span class="yr">1950년대 말</span> <span class="ev">— 격정적인 추상(앵포르멜)이 등장합니다. 감정을 거칠게 쏟아냅니다.</span></div>
+      <div class="tl-item"><span class="yr">1970년대</span> <span class="ev">— 단색화 전성기. 비우고 반복하는 그림이 나옵니다 (박서보·이우환·김환기).</span></div>
+      <div class="tl-item"><span class="yr">1980년대</span> <span class="ev">— 민중미술. 사회와 역사를 정면으로 이야기합니다 (오윤·신학철).</span></div>
+      <div class="tl-item"><span class="yr">1990년대~</span> <span class="ev">— 개념·설치·미디어로 확장하며 세계 무대에 섭니다 (이불·서도호·김수자).</span></div>
+      <div class="tl-item"><span class="yr">2000년대~</span> <span class="ev">— 지금. 장르의 경계가 사라진 현재진행형의 미술입니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 갤러리 -->
+<section style="background:var(--ivory);">
+  <div class="wrap">
+    <p class="eyebrow reveal">오늘 만난 작품들</p>
+    <h2 class="title reveal">16점 네 개의 흐름으로</h2>
+    <p class="lead reveal">각 작품의 ‘작품 이야기 펼치기’를 눌러 설명을 봅시다. 한 점씩 천천히 다시 만나 볼까요.</p>
+    <div id="gallery"></div>
+  </div>
+</section>
+
+<!-- 마무리 -->
+<section class="outro">
+  <div class="wrap">
+    <h2 class="reveal">낯설었던 그림이<br>조금은 가까워졌기를</h2>
+    <p class="reveal">추상화도 깨지는 거울도 보따리도 — 알고 보면 누군가의 그리움과 상처와 질문이 담겨 있었습니다. 기회가 된다면 다음에 또 국현미에 방문해서 다시 한 번 전시를 봐 보세요! 아는 만큼 더 많은 것이 보이게 될 거예요 😊</p>
+  </div>
+</section>
+
+<footer>
+  <p class="credit">국립현대미술관 서울 현장체험학습 추후활동</p>
+  <p class="makers">세은쌤, 은표쌤과 함께한 미술관 나들이 🎨</p>
+  <p>의미 있는 시간이었길 바라며… 세은쌤이 💛</p>
+</footer>
+
+<script>
+const categories = {
+  1:{no:'Ⅰ', title:'물질과 비움', sub:'추상 · 단색화', color:'var(--c1)', bg:'var(--c1-bg)',
+     desc:'잘 그리기보다 비우려고 그린 그림들입니다. 점과 선과 물방울을 끝없이 반복하며 마음을 다스린 작가들이에요.'},
+  2:{no:'Ⅱ', title:'전통을 오늘로', sub:'동양화 · 조각의 변주', color:'var(--c2)', bg:'var(--c2-bg)',
+     desc:'먹과 단청과 흙 같은 옛 재료와 정신을 오늘의 언어로 풀어낸 작가들입니다. 가장 한국적인 것에서 새로움을 찾았어요.'},
+  3:{no:'Ⅲ', title:'시대를 증언하다', sub:'민중미술', color:'var(--c3)', bg:'var(--c3-bg)',
+     desc:'아름다움보다 진실을 택한 그림입니다. 전쟁과 변화의 시대에 보통 사람들이 겪은 일을 잊지 말자고 이야기했어요.'},
+  4:{no:'Ⅳ', title:'질문을 전시하다', sub:'개념 · 설치 · 미디어', color:'var(--c4)', bg:'var(--c4-bg)',
+     desc:'그림이 아니어도 작품이 될 수 있습니다. 물건과 영상과 공간으로 ‘당연한 것이 정말 당연할까’ 되묻는 작품들이에요.'},
+};
+
+const artworks = [
+  /* Ⅰ 물질과 비움 */
+  { cat:1, artist:'김환기', title:'산울림 19-Ⅱ-73 #307', year:'1973', visual:'whanki',
+    oneliner:`점을 수만 개 찍었을 뿐인데 왜 명작일까요?`,
+    story:`김환기는 뉴욕에서 작업하며 고향과 친구들이 그리울 때마다 점을 하나씩 찍었습니다. 점 하나가 떠오르는 얼굴 하나였어요. 수없이 찍다 보니 화면 전체가 잔잔하게 번지는 울림이 되었습니다. 제목 ‘산울림’은 산에서 소리가 메아리치듯 점들이 서로 퍼져 나가는 느낌을 가리켜요.`,
+    point:`점 하나하나를 누군가를 떠올리며 찍었다고 생각하며 다시 보세요. 똑같아 보여도 번진 모양이 조금씩 다릅니다.`},
+  { cat:1, artist:'김창열', title:'물방울', year:'1970년대~', visual:'changyeul',
+    oneliner:`물방울 하나를 평생 그린 화가입니다.`,
+    story:`김창열은 6·25 전쟁에서 가까운 사람들을 잃었습니다. 그 상처를 씻어내듯 물방울을 그리기 시작했어요. 물방울은 맺혔다가 마르면 흔적 없이 사라집니다. 그 비움이 마음을 닦아 준다고 여겼어요. 진짜 물방울처럼 보이지만 모두 물감으로 그린 것입니다.`,
+    point:`진짜 같아서 닦아내고 싶어지죠. 잠시 속는 그 순간까지가 작품입니다.`},
+  { cat:1, artist:'박서보', title:'묘법(描法) 시리즈', year:'1970년대~', visual:'seobo',
+    oneliner:`선을 계속 긋기만 했는데 이게 작품일까요?`,
+    story:`박서보는 캔버스에 물감을 바른 뒤 마르기 전에 연필로 같은 선을 수없이 반복해 그었습니다. 잘 그리려는 것이 아니라 마음을 비우려는 작업이었어요. 글씨 연습처럼 같은 동작을 되풀이하는 수행이지요. 이런 그림을 한국에서는 ‘단색화’라고 부르고 박서보가 대표 작가입니다.`,
+    point:`손이 지나간 자국을 천천히 따라가 보세요. 사람의 호흡과 시간이 그 선 안에 쌓여 있습니다.`},
+  { cat:1, artist:'이우환', title:'선으로부터(From Line)', year:'1970년대~', visual:'ufan',
+    oneliner:`붓에 물감을 한 번 묻혀 다 마를 때까지 긋습니다.`,
+    story:`이우환은 붓에 물감을 한 번만 묻히고 위에서 아래로 그어 내립니다. 물감이 점점 줄어 끝은 흐릿하게 사라져요. 한 획 안에 시작과 끝 그리고 채움과 비움이 모두 담깁니다. 무엇을 그렸는지보다 그리는 행위와 시간 자체를 보여 줍니다.`,
+    point:`진한 곳과 흐린 곳을 비교해 보세요. 어디쯤에서 붓이 힘을 잃었는지 보입니다.`},
+
+  /* Ⅱ 전통을 오늘로 */
+  { cat:2, artist:'서세옥', title:'사람들(People)', year:'1980~90년대', visual:'seoseok', svg:'seoseok',
+    oneliner:`먹 몇 방울로 그린 사람들입니다.`,
+    story:`서세옥은 전통 수묵을 아주 간단하게 줄였습니다. 점 하나와 선 하나로 사람을 그리고 그 사람들이 손잡고 춤추듯 모여 있어요. 복잡한 옛 산수화의 붓질을 현대 추상의 간결함으로 옮겨 왔습니다.`,
+    point:`글자 같기도 하고 사람 같기도 하지요. 가장 적은 선으로 가장 많은 것을 말하려는 작업입니다.`},
+  { cat:2, artist:'박생광', title:'무속(巫俗) 시리즈', year:'1980년대', visual:'saenggwang',
+    oneliner:`촌스럽다 여겨지던 색을 한국의 색으로.`,
+    story:`박생광은 단청과 무속과 민화처럼 사람들이 촌스럽다고 여기던 한국 전통의 색을 화폭에 당당히 올렸습니다. 강한 빨강과 파랑이 부딪치는데 그것이 바로 우리의 색이라고 보았어요. 일흔이 넘어 색채가 한층 더 짙어졌습니다.`,
+    point:`색이 강해서 눈이 부실 정도지요. 차분한 서양 그림과 어떻게 다른지 견주어 보세요.`},
+  { cat:2, artist:'이응노', title:'군상(群像)', year:'1980년대', visual:'eungno', svg:'eungno',
+    oneliner:`글자인가 했더니 전부 사람입니다.`,
+    story:`멀리서 보면 까만 점이나 글씨 같지만 가까이 가면 모두 팔다리를 휘젓는 사람입니다. 수천 명이 모여 춤추고 외쳐요. 이응노는 사람들이 함께 모여 자유를 노래하는 모습을 오래도록 먹으로 그렸습니다.`,
+    point:`한 명 한 명 동작이 모두 다릅니다. 이 무리 속에 있다면 어디쯤 서 있을지 상상해 보세요.`},
+  { cat:2, artist:'권진규', title:'작품 (자소상)', year:'1950~60년대', visual:'kwon', svg:'kwon',
+    oneliner:`유행을 따르지 않고 흙으로 빚은 얼굴입니다.`,
+    story:`권진규는 화려한 청동 대신 흙을 구운 테라코타로 사람 얼굴을 빚었습니다. 꾸미지 않은 담담한 표정인데 오래 보아도 질리지 않아요. ‘천 년이 지나도 남을 것’을 만들고 싶어 했습니다. 시대의 유행과 타협하지 않은 조각가였어요.`,
+    point:`웃지도 울지도 않는 이 표정은 무슨 생각을 하고 있을까요?`},
+
+  /* Ⅲ 시대를 증언하다 */
+  { cat:3, artist:'오윤', title:'원귀도(寃鬼圖)', year:'1984', visual:'ohyoon', svg:'ohyoon',
+    oneliner:`억울하게 죽은 혼들의 긴 행진입니다.`,
+    story:`오윤은 나무를 깎아 찍는 목판화의 대가입니다. 〈원귀도〉는 전쟁과 역사 속에서 억울하게 죽은 원혼들이 길게 줄지어 가는 모습을 그렸어요. 조금 무섭지만 이들을 잊지 말자는 이야기입니다.`,
+    point:`옛 절의 지옥도나 무속 그림과 닮았지요. 전통 형식을 빌려 우리 현대사를 이야기한 작품입니다.`},
+  { cat:3, artist:'신학철', title:'한국 근대사 — 누가 하늘을 보았다 하는가', year:'1989', visual:'shin',
+    oneliner:`역사 사진들을 모아 만든 거대한 기둥입니다.`,
+    story:`신학철은 한국 근대사의 사진과 이미지를 오려 붙여 아래에서 위로 솟구치는 거대한 기둥처럼 만들었습니다. 전쟁과 가난과 투쟁이 한데 뒤엉켜 올라가요. 우리가 어떤 시간을 지나 지금에 이르렀는지를 한 장면에 담았습니다.`,
+    point:`어떤 장면들이 섞여 있는지 찾아보세요. 무거운 역사이지만 위로 힘차게 솟구치고 있습니다.`},
+
+  /* Ⅳ 질문을 전시하다 */
+  { cat:4, artist:'김범', title:'라디오 모양의 다리미, 다리미 모양의 주전자, 주전자 모양의 라디오', year:'2002', visual:'kimbeom', svg:'kimbeom',
+    oneliner:`이름과 모양이 뒤바뀐 물건들입니다.`,
+    story:`라디오인데 다리미처럼 생겼고 주전자인데 라디오처럼 생겼습니다. 김범은 ‘이름’과 ‘생김새’와 ‘쓰임’이 사실은 따로따로라는 것을 차분히 보여 줘요. 우리가 당연하게 믿는 것들이 정말 당연한 걸까요.`,
+    point:`‘라디오는 이렇게 생겨야 한다’는 생각은 누가 정한 걸까요?`},
+  { cat:4, artist:'서도호', title:'바닥(Floor)', year:'1997~2000', visual:'doho', svg:'doho',
+    oneliner:`수많은 사람이 떠받치는 유리 바닥 위를 걷습니다.`,
+    story:`투명한 바닥 아래에 손가락만 한 작은 사람 인형 수만 개가 두 팔을 들어 바닥을 떠받치고 있습니다. 그리고 우리가 그 위를 걸어 다녀요. 한 사람 한 사람은 작고 이름 없지만 그들이 모여 우리가 딛고 선 사회를 떠받친다는 뜻입니다.`,
+    point:`내 발밑을 받치고 있는 건 누구일까요? 어쩌면 나도 누군가의 바닥일지 모릅니다.`},
+  { cat:4, artist:'강익중', title:'삼라만상(森羅萬象)', year:'1984~', visual:'kang',
+    oneliner:`손바닥만 한 그림 수천 개로 만든 우주입니다.`,
+    story:`강익중은 뉴욕에서 일하며 오가는 시간에도 그리려고 3인치(엄지손가락만 한) 작은 캔버스에 그림을 그리기 시작했습니다. 그 작은 그림 수천 개가 모이면 거대한 벽이 되고 그 안에 온 세상(삼라만상)이 담겨요. 작은 일상이 모여 우주가 되는 셈입니다.`,
+    point:`가까이서 그림 하나하나를 보다가 멀찍이 떨어져 전체를 보세요. 느낌이 사뭇 다릅니다.`},
+  { cat:4, artist:'이불', title:'사이보그 W5', year:'1999', visual:'leebul', svg:'leebul',
+    oneliner:`완벽해 보이는데 팔다리가 없는 사이보그입니다.`,
+    story:`매끈한 흰색 여성 사이보그인데 자세히 보면 팔이나 다리 일부가 없습니다. 이불은 ‘완벽한 미래의 몸’을 꿈꾸지만 사실은 어딘가 비어 있는 몸을 통해 기술과 여성의 몸에 대한 질문을 던져요. 만화 속 로봇처럼 멋지면서도 어딘가 불안합니다.`,
+    point:`멋있어 보이나요 아니면 불안한가요? 그 ‘둘 다인’ 느낌이 이 작품의 핵심입니다.`},
+  { cat:4, artist:'이용백', title:'깨지는 거울(Broken Mirror)', year:'2011', visual:'mirror', star:true,
+    oneliner:`내 얼굴을 비추던 거울이 갑자기 깨집니다.`,
+    story:`거울인 줄 알고 다가가면 갑자기 ‘탕’ 하는 소리와 함께 거울이 쩍 깨집니다. 그런데 잠시 후 다시 멀쩡해지고 또 깨지길 반복해요. 이용백은 우리가 사는 분단과 불안의 시대를 거울 속 ‘나’가 부서지는 순간으로 보여 줍니다. 영상이라 진짜 깨진 것은 아니에요.`,
+    point:`위 거울을 한 번 눌러 보세요. 깜짝 놀라셨나요? 그 놀라는 순간이 바로 작가가 의도한 것입니다.`},
+  { cat:4, artist:'김수자', title:'보따리 (Bottari)', year:'1990년대~', visual:'kimsooja', svg:'kimsooja',
+    oneliner:`이불보에 짐을 싼 보따리가 작품이라고요?`,
+    story:`김수자는 우리 할머니들이 이삿짐을 쌀 때 쓰던 ‘보따리’를 작품으로 만들었습니다. 보따리 안에는 누군가의 삶과 떠남과 옮겨감이 담겨 있어요. 보따리를 트럭에 가득 싣고 전국을 달리는 영상 작품도 있습니다. 천 한 장에 한 사람의 인생이 담긴 셈이에요.`,
+    point:`정든 곳을 떠나야 한다면 보따리에 무엇을 싸서 가져가고 싶나요?`},
+];
+
+function svgFor(key){
+  switch(key){
+    case 'ohyoon': {
+      let f=''; for(let i=0;i<7;i++){const x=14+i*26;
+        f+=`<g opacity="${.45+i*0.07}"><circle cx="${x}" cy="58" r="6" fill="#d8cdbf"/>`+
+           `<path d="M${x} 64 q-7 18 -4 40 M${x} 64 q7 18 4 40 M${x} 72 l-9 14 M${x} 72 l9 14" stroke="#d8cdbf" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;}
+      return `<svg class="svg-fill" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice">${f}</svg>`;
+    }
+    case 'kimbeom': {
+      return `<svg class="svg-fill" viewBox="0 0 200 130"><g fill="none" stroke="#3a3a3a" stroke-width="2.4">
+        <rect x="28" y="22" width="40" height="22" rx="3"/><circle cx="58" cy="33" r="5"/>
+        <path d="M118 32 l30 0 -8 16 -16 0 z"/><rect x="120" y="22" width="6" height="8"/>
+        <rect x="70" y="86" width="42" height="22" rx="4"/><path d="M112 90 q14 0 14 11 t-14 7"/>
+        </g>
+        <g stroke="#c08552" stroke-width="2" fill="none">
+        <path d="M86 56 q40 6 40 26" marker-end="url(#a)"/><path d="M132 70 q-30 -2 -46 -16" marker-end="url(#a)"/></g>
+        <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c08552"/></marker></defs></svg>`;
+    }
+    case 'doho': {
+      let p=''; for(let i=0;i<16;i++){const x=10+i*12;
+        p+=`<g stroke="#5f7d8a" stroke-width="1.6" fill="none"><circle cx="${x}" cy="86" r="2.6" fill="#5f7d8a"/><path d="M${x} 89 l0 16 M${x} 93 l-6 -8 M${x} 93 l6 -8 M${x} 105 l-5 12 M${x} 105 l5 12"/></g>`;}
+      return `<svg class="svg-fill" viewBox="0 0 200 130">${p}<rect x="0" y="66" width="200" height="6" fill="rgba(255,255,255,.55)"/><line x1="0" y1="66" x2="200" y2="66" stroke="#7fa0ac" stroke-width="2"/></svg>`;
+    }
+    case 'leebul': {
+      return `<svg class="svg-fill" viewBox="0 0 200 130"><g fill="#f4f6f7" stroke="#c4ccd0" stroke-width="1.5">
+        <ellipse cx="100" cy="34" rx="14" ry="17"/><path d="M92 50 q8 6 16 0 l6 30 q-14 10 -28 0 z"/>
+        <path d="M86 56 q-16 6 -18 26"/><path d="M114 56 q12 4 16 18 l-2 6"/>
+        <path d="M90 92 q-4 18 2 30"/></g>
+        <circle cx="100" cy="34" r="3" fill="#aab4b9"/></svg>`;
+    }
+    case 'kimsooja': {
+      return `<svg class="svg-fill" viewBox="0 0 200 130"><defs>
+        <pattern id="cloth" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+          <rect width="16" height="16" fill="#d65a6a"/><rect width="8" height="16" fill="#e8a23c"/>
+          <rect width="16" height="6" fill="#3f7fae" opacity=".7"/></pattern></defs>
+        <path d="M58 112 q-14 -52 42 -64 q56 12 42 64 z" fill="url(#cloth)" stroke="#7a3b44" stroke-width="2"/>
+        <path d="M82 50 q18 -16 36 0 q-6 -22 -18 -22 q-12 0 -18 22z" fill="#c8485a"/></svg>`;
+    }
+    case 'seoseok': {
+      let p=''; const pos=[[40,66],[72,54],[104,68],[136,56],[60,94],[100,98],[140,90]];
+      pos.forEach(([x,y])=>{p+=`<g stroke="#2c2a26" stroke-width="3" fill="#2c2a26" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="5"/><path d="M${x} ${y+5} l0 18 M${x} ${y+10} l-9 7 M${x} ${y+10} l9 7 M${x} ${y+23} l-7 11 M${x} ${y+23} l7 11" fill="none"/></g>`;});
+      return `<svg class="svg-fill" viewBox="0 0 200 130">${p}</svg>`;
+    }
+    case 'eungno': {
+      let p=''; for(let i=0;i<26;i++){const x=14+(i%9)*22+(Math.floor(i/9)%2)*8; const y=34+Math.floor(i/9)*30;
+        p+=`<g stroke="#1f1c18" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="3" fill="#1f1c18"/><path d="M${x} ${y+3} l0 11 M${x} ${y+6} l-6 5 M${x} ${y+6} l6 4 M${x} ${y+14} l-5 9 M${x} ${y+14} l5 8"/></g>`;}
+      return `<svg class="svg-fill" viewBox="0 0 200 130">${p}</svg>`;
+    }
+    case 'kwon': {
+      return `<svg class="svg-fill" viewBox="0 0 200 130">
+        <g fill="#b5714e"><path d="M100 30 q22 0 24 26 q2 22 -6 34 l14 0 q8 0 8 12 l0 18 -80 0 0 -18 q0 -12 8 -12 l14 0 q-8 -12 -6 -34 q2 -26 24 -26z"/></g>
+        <g fill="#9c5d3c" opacity=".6"><ellipse cx="92" cy="58" rx="3" ry="2"/><ellipse cx="108" cy="58" rx="3" ry="2"/></g>
+        <path d="M96 72 q4 4 8 0" stroke="#9c5d3c" stroke-width="1.5" fill="none" opacity=".6"/></svg>`;
+    }
+    case 'mirror': {
+      return `<svg class="crack" viewBox="0 0 200 130" preserveAspectRatio="none"><g stroke="#1b2226" stroke-width="1.6" fill="none" opacity=".9">
+        <path d="M100 65 L40 12 M100 65 L150 8 M100 65 L188 40 M100 65 L196 92 M100 65 L150 125 M100 65 L78 128 M100 65 L18 110 M100 65 L4 60 M100 65 L20 30"/>
+        <path d="M70 38 L130 30 M150 50 L120 95 M60 70 L130 100 M40 60 L80 100" stroke-width="1" opacity=".6"/>
+        </g><circle cx="100" cy="65" r="3" fill="#1b2226"/></svg>`;
+    }
+    case 'mural': {
+      return `<svg class="svg-fill" viewBox="0 0 200 130" style="background:#b0492f">
+        <rect width="200" height="130" fill="#a8472f"/>
+        <g stroke="#f3e6cf" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <circle cx="46" cy="44" r="7" fill="#f3e6cf"/><path d="M46 51 l0 26 M46 58 l-12 -6 M46 58 l12 -10 M46 77 l-8 18 M46 77 l8 18"/>
+        <circle cx="100" cy="38" r="8" fill="#f3e6cf"/><path d="M100 46 l0 30 M100 54 l-14 8 M100 54 l14 -12 M100 76 l-9 20 M100 76 l9 20"/>
+        <circle cx="154" cy="46" r="7" fill="#f3e6cf"/><path d="M154 53 l0 26 M154 60 l-12 -10 M154 60 l12 -6 M154 79 l-8 18 M154 79 l8 18"/>
+        </g>
+        <path d="M84 30 l32 -8 0 8" stroke="#f3d24a" stroke-width="3" fill="none"/></svg>`;
+    }
+    default: return '';
+  }
+}
+function dropsHTML(){
+  const ds=[[24,30,26],[64,58,18],[40,86,15],[78,24,12],[58,96,22],[88,70,16]];
+  return ds.map(([l,t,s])=>`<span class="drop" style="left:${l}%;top:${t}%;width:${s}px;height:${s*1.15}px;"></span>`).join('');
+}
+function ufanHTML(){return '<i></i><i></i><i></i><i></i>';}
+function kangHTML(){
+  const pal=['#e8a23c','#d65a6a','#5f9ea0','#7e83b8','#8fae6e','#e3c34d','#c0653a','#5a7a99','#d9d2c3','#b56a8f'];
+  let s=''; for(let i=0;i<48;i++){s+=`<span style="background:${pal[Math.floor(Math.random()*pal.length)]}"></span>`;}
+  return s;
+}
+
+function buildVisual(a){
+  if(a.visual==='changyeul') return `<div class="art-visual av-base av-changyeul">${dropsHTML()}</div>`;
+  if(a.visual==='ufan') return `<div class="art-visual av-base av-ufan">${ufanHTML()}</div>`;
+  if(a.visual==='kang') return `<div class="art-visual av-base av-kang">${kangHTML()}</div>`;
+  if(a.visual==='mirror') return `<div class="art-visual av-base av-mirror" data-mirror><div class="tap-hint">거울을 눌러 보세요</div>${svgFor('mirror')}</div>`;
+  if(a.svg) return `<div class="art-visual av-base av-${a.visual}">${svgFor(a.svg)}</div>`;
+  return `<div class="art-visual av-base av-${a.visual}"></div>`;
+}
+
+const gallery=document.getElementById('gallery');
+[1,2,3,4].forEach(cn=>{
+  const c=categories[cn];
+  const block=document.createElement('div');
+  block.className='cat-block reveal';
+  const list=artworks.filter(a=>a.cat===cn);
+  block.innerHTML=`
+    <div class="cat-head" style="border-color:${c.color}">
+      <span class="cat-no" style="color:${c.color}">${c.no}</span>
+      <h3>${c.title}</h3>
+      <span class="cat-sub">${c.sub}</span>
+    </div>
+    <p class="cat-desc">${c.desc}</p>
+    <div class="grid">
+      ${list.map(a=>`
+        <div class="card" data-cat="${cn}">
+          ${buildVisual(a)}
+          <div class="card-body">
+            <div class="art-head">
+              <span class="artist">${a.artist}</span>
+              <a class="search-link" style="color:${c.color}" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(a.artist+' '+a.title)}" target="_blank" rel="noopener">실제 작품 보러 가기 →</a>
+            </div>
+            <div class="art-title">${a.title}</div>
+            <div class="year">${a.year}</div>
+            <div class="oneliner">${a.oneliner}</div>
+            <div class="more-cue" style="color:${c.color}">작품 이야기 펼치기 <span class="chev">▾</span></div>
+            <div class="detail"><div class="detail-inner">
+              <p class="story">${a.story}</p>
+              <div class="point"><b>이렇게 보면 좋아요</b>${a.point}</div>
+            </div></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  if(cn===3){
+    const note=document.createElement('div');
+    note.className='wall-note';
+    note.innerHTML=`
+      <div class="wn-visual">${svgFor('mural')}</div>
+      <div class="wn-text">
+        <p class="wn-tag">오늘 또 다른 곳에서</p>
+        <h4>캠퍼스 벽에서 만난 민중미술</h4>
+        <p>오늘 들른 경희대학교 건물 벽에서도 커다란 벽화를 보았지요. 1980년대 대학가에서는 학생들이 직접 캠퍼스 벽에 사람들의 삶과 시대의 바람을 그려 넣는 움직임이 활발했습니다. 미술관 안에 걸린 민중미술과 같은 마음에서 나온 그림이에요. 다른 점이 있다면 거리나 학교의 벽처럼 누구나 지나다 볼 수 있는 곳에 그렸다는 것입니다.</p>
+      </div>`;
+    block.appendChild(note);
+  }
+  gallery.appendChild(block);
+});
+
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click', e=>{
+    if(e.target.closest('[data-mirror]')||e.target.closest('a')) return;
+    card.classList.toggle('open');
+  });
+});
+
+let actx=null;
+function gunshot(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime;
+    const buf=actx.createBuffer(1, actx.sampleRate*0.25, actx.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);}
+    const src=actx.createBufferSource(); src.buffer=buf;
+    const flt=actx.createBiquadFilter(); flt.type='lowpass'; flt.frequency.value=1400;
+    const g=actx.createGain(); g.gain.setValueAtTime(.9,t); g.gain.exponentialRampToValueAtTime(.001,t+0.25);
+    src.connect(flt); flt.connect(g); g.connect(actx.destination); src.start();
+  }catch(_){}
+}
+document.querySelectorAll('[data-mirror]').forEach(m=>{
+  m.addEventListener('click', ()=>{
+    if(m.classList.contains('shatter')) return;
+    gunshot();
+    m.classList.add('shatter');
+    const hint=m.querySelector('.tap-hint'); if(hint) hint.textContent='— 탕! —';
+    setTimeout(()=>{ m.classList.remove('shatter'); if(hint) hint.textContent='다시 눌러 보세요'; },1500);
+  });
+});
+
+const prog=document.getElementById('progress');
+window.addEventListener('scroll', ()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(window.scrollY/h*100)+'%';
+}, {passive:true});
+
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
